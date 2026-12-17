@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Karen & Jorge - Álbum Digital</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2">
+    <link rel="shortcut icon" href="favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    <!-- Mismas fuentes e íconos que index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdRMAkuAAAAACg85oBf8-_Z2jPf0o3ErcNx7SMb" async defer></script>
+
+    <style>
+        :root {
+            --gold-primary: #8C6B3E;
+            --gold-light: #C5A059;
+            --gold-dark: #5D4424;
+            --cream-bg: #FAF8F5;
+            --cream-card: #FFFDF9;
+            --charcoal: #2C2A29;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--charcoal);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .frame {
+            background: var(--cream-card);
+            width: 100%;
+            max-width: 480px;
+            padding: 32px 24px;
+            border: 8px double rgba(197, 160, 89, 0.4);
+            border-radius: 2px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-primary);
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+            font-size: 3.5rem;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #8C6B3E 0%, #C5A059 50%, #73532B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .divider {
+            width: 6rem;
+            height: 2px;
+            background: var(--gold-light);
+            opacity: 0.6;
+            border-radius: 9999px;
+            margin: 12px auto 20px;
+        }
+        .body-text {
+            font-size: 0.875rem;
+            line-height: 1.625;
+            color: rgba(44, 42, 41, 0.7);
+        }
+
+        .icon-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: rgba(140, 107, 62, 0.1);
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .card {
+            background: rgba(250, 248, 245, 0.8);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 12px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            padding: 24px 20px;
+            margin-top: 24px;
+        }
+
+        .upload-box {
+            background: #fff;
+            border: 2px dashed var(--gold-light);
+            border-radius: 8px;
+            padding: 22px 14px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .upload-box:hover {
+            background: rgba(140, 107, 62, 0.05);
+            border-color: var(--gold-primary);
+        }
+        .upload-box .icon-badge { margin-bottom: 10px; }
+        .upload-text { font-size: 0.875rem; font-weight: 500; color: var(--gold-dark); }
+        input[type="file"] { display: none; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 9999px;
+            background: var(--gold-primary);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover:not(:disabled) { background: var(--gold-dark); }
+        .btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        #previewContainer { margin-top: 20px; display: none; }
+        #previewGrid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+        .preview-thumb {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        #fileCount {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-dark);
+        }
+        #mensaje {
+            margin-top: 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .loader {
+            display: none;
+            border: 3px solid rgba(197, 160, 89, 0.25);
+            border-top: 3px solid var(--gold-primary);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 1s linear infinite;
+            margin: 16px auto 4px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 380px) {
+            .frame { padding: 24px 14px; }
+            h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="frame">
+        <p class="eyebrow">Nuestra boda</p>
+        <h1>Karen &amp; Jorge</h1>
+        <div class="divider"></div>
+
+        <p class="body-text">¡Queremos ver la fiesta a través de tus ojos! Selecciona una o varias fotos de la celebración para guardarlas en nuestro álbum.</p>
+
+        <div class="card">
+            <div class="icon-badge"><i class="fas fa-camera"></i></div>
+            <h2 class="eyebrow" style="margin-bottom: 16px;">Álbum de recuerdos</h2>
+
+            <div class="upload-box" onclick="document.getElementById('fileInput').click();">
+                <div class="icon-badge"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="upload-text">Toca aquí para elegir hasta 3 fotos</div>
+                <input type="file" id="fileInput" accept="image/*" multiple onchange="mostrarVistaPrevia(event)">
+            </div>
+
+            <div id="previewContainer">
+                <div id="previewGrid"></div>
+                <div id="fileCount"></div>
+            </div>
+
+            <button id="btnEnviar" class="btn" onclick="subirImagenes()" disabled>
+                <i class="fas fa-cloud-upload-alt"></i> Subir al álbum
+            </button>
+
+            <div class="loader" id="loader"></div>
+            <div id="mensaje"></div>
+        </div>
+    </div>
+
+    <script>
+        const RECAPTCHA_SITE_KEY = "6LdRMAkuAAAAACg85oBf8-_Z2jPf0o3ErcNx7SMb";
+        const MAX_FOTOS = 3;
+        let archivosParaSubir = [];
+
+        // El botón solo se activa con fotos elegidas
+        function actualizarBoton() {
+            document.getElementById('btnEnviar').disabled = archivosParaSubir.length === 0;
+        }
+
+        // reCAPTCHA v3: el token se pide justo al enviar (dura solo 2 minutos)
+        function obtenerTokenCaptcha() {
+            return new Promise(function(resolve, reject) {
+                if (typeof grecaptcha === 'undefined') {
+                    reject(new Error("No se pudo cargar la verificación de seguridad."));
+                    return;
+                }
+                grecaptcha.ready(function() {
+                    grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'subir_fotos' }).then(resolve, reject);
+                });
+            });
+        }
+
+        function mostrarVistaPrevia(event) {
+            const mensaje = document.getElementById('mensaje');
+            mensaje.innerText = "";
+            // Solo imágenes, máximo MAX_FOTOS
+            let archivos = Array.from(event.target.files).filter(a => a.type.startsWith('image/'));
+            if (archivos.length < event.target.files.length) {
+                mensaje.innerText = "Solo se pueden subir archivos de imagen.";
+                mensaje.style.color = "#c62828";
+            }
+            if (archivos.length > MAX_FOTOS) {
+                archivos = archivos.slice(0, MAX_FOTOS);
+                mensaje.innerText = `Puedes subir hasta ${MAX_FOTOS} fotos a la vez. Elegimos las primeras ${MAX_FOTOS}.`;
+                mensaje.style.color = "#c62828";
+            }
+            if (archivos.length === 0) {
+                archivosParaSubir = [];
+                document.getElementById('previewContainer').style.display = 'none';
+                actualizarBoton();
+                return;
+            }
+            if (archivos.length > 0) {
+                archivosParaSubir = [];
+                const grid = document.getElementById('previewGrid');
+                grid.innerHTML = "";
+                
+                let procesados = 0;
+                
+                archivos.forEach((archivo) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        archivosParaSubir.push({
+                            base64Data: e.target.result,
+                            nombreArchivo: archivo.name
+                        });
+                        
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'preview-thumb';
+                        grid.appendChild(img);
+                        
+                        procesados++;
+                        if (procesados === archivos.length) {
+                            document.getElementById('previewContainer').style.display = 'block';
+                            document.getElementById('fileCount').innerText = `${archivosParaSubir.length} foto(s) seleccionada(s)`;
+                            actualizarBoton();
+                        }
+                    }
+                    reader.readAsDataURL(archivo);
+                });
+            }
+        }
+
+        async function subirImagenes() {
+            if (archivosParaSubir.length === 0) return;
+
+            const btn = document.getElementById('btnEnviar');
+            const loader = document.getElementById('loader');
+            const mensaje = document.getElementById('mensaje');
+
+            btn.disabled = true;
+            loader.style.display = 'block';
+            mensaje.innerText = `Subiendo ${archivosParaSubir.length} recuerdo(s)...`;
+            mensaje.style.color = "#5D4424";
+
+            let token;
+            try {
+                token = await obtenerTokenCaptcha();
+            } catch (err) {
+                console.error("reCAPTCHA:", err);
+                loader.style.display = 'none';
+                mensaje.innerText = "No pudimos verificar que eres una persona. Recarga la página e inténtalo de nuevo. (" + (err && err.message || err) + ")";
+                mensaje.style.color = "#c62828";
+                actualizarBoton();
+                return;
+            }
+
+            google.script.run
+                .withSuccessHandler(function(res) {
+                    loader.style.display = 'none';
+                    if (res.exito) {
+                        mensaje.innerText = res.mensaje;
+                        mensaje.style.color = "#2e7d32";
+                        document.getElementById('previewContainer').style.display = 'none';
+                        archivosParaSubir = [];
+                        document.getElementById('fileInput').value = "";
+                    } else {
+                        mensaje.innerText = res.mensaje;
+                        mensaje.style.color = "#c62828";
+                        actualizarBoton();
+                    }
+                })
+                .withFailureHandler(function(err) {
+                    loader.style.display = 'none';
+                    mensaje.innerText = "Error de conexión: " + err.message;
+                    mensaje.style.color = "#c62828";
+                    actualizarBoton();
+                })
+                .subirFotosADrive(archivosParaSubir, token);
+        }
+    </script>
+</body>
+</html>

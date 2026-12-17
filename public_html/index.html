@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda Karen y Jorge</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2">
+    <link rel="shortcut icon" href="favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold-primary': '#8C6B3E',
+                        'gold-light': '#C5A059',
+                        'gold-dark': '#5D4424',
+                        'cream-bg': '#FAF8F5',
+                        'cream-card': '#FFFDF9',
+                        'charcoal': '#2C2A29',
+                    },
+                    fontFamily: {
+                        script: ['Great Vibes', 'cursive'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C2A29;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Gold Gradient Text */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #8C6B3E 0%, #C5A059 50%, #73532B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Delicate Floral SVG Overlay Styling */
+        .floral-corner-tl {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 90px;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .floral-corner-tr {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 90px;
+            transform: scaleX(-1);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .floral-corner-bl {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 90px;
+            transform: scaleY(-1);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .floral-corner-br {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 90px;
+            transform: scale(-1, -1);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @media (min-width: 768px) {
+            .floral-corner-tl, 
+            .floral-corner-tr, 
+            .floral-corner-bl, 
+            .floral-corner-br {
+                width: 140px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+    </style>
+
+    <!-- Sistema de diseño: componentes reutilizables -->
+    <style type="text/tailwindcss">
+        @layer components {
+            /* Tarjetas */
+            .card {
+                @apply relative z-10 my-10 bg-cream-bg/80 border border-gold-light/40 rounded-xl shadow-inner p-6 sm:p-8 text-center;
+            }
+            .card-inner {
+                @apply bg-white rounded-lg border border-gold-light/30 shadow-sm p-4;
+            }
+
+            /* Tipografía */
+            .section-title {
+                @apply font-serif text-2xl sm:text-3xl font-semibold text-gold-dark mb-2;
+            }
+            .eyebrow {
+                @apply font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest text-gold-primary;
+            }
+            .label {
+                @apply block font-sans text-xs font-semibold uppercase tracking-widest text-gold-dark/80;
+            }
+            .body-text {
+                @apply font-sans text-sm sm:text-base text-charcoal/70 leading-relaxed;
+            }
+            .quote-text {
+                @apply font-serif italic text-base sm:text-lg text-gold-dark/90 leading-relaxed;
+            }
+
+            /* Íconos y etiquetas */
+            .icon-badge {
+                @apply w-12 h-12 rounded-full bg-gold-primary/10 text-gold-primary text-xl flex items-center justify-center mx-auto mb-4;
+            }
+            .pill {
+                @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-primary/10 border border-gold-light/30 text-gold-dark font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest;
+            }
+
+            /* Botones */
+            .btn {
+                @apply inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2;
+            }
+            .btn-primary {
+                @apply bg-gold-primary text-white shadow-md hover:bg-gold-dark;
+            }
+            .btn-outline {
+                @apply bg-white text-gold-primary border border-gold-light shadow-sm hover:bg-gold-primary hover:text-white;
+            }
+
+            /* Filas de información rápida (hero) */
+            .info-row {
+                @apply flex items-center gap-3 text-left;
+            }
+            .info-icon {
+                @apply w-10 h-10 shrink-0 rounded-full bg-gold-primary/10 text-gold-primary flex items-center justify-center;
+            }
+
+            /* Formularios */
+            .field {
+                @apply w-full px-4 py-2.5 rounded-lg border border-gold-light/40 bg-white font-sans text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold-primary/50;
+            }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-gold-light selection:text-white">
+
+    <!-- Audio Player Controller Floating Button -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <button id="musicToggle" onclick="toggleAudio()" class="w-12 h-12 rounded-full bg-gold-primary text-white shadow-xl hover:bg-gold-dark transition-all duration-300 flex items-center justify-center group focus:outline-none focus:ring-2 focus:ring-gold-light">
+            <i id="musicIcon" class="fas fa-music text-lg group-hover:scale-110 transition-transform"></i>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=wedding-march-piano-113824.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- MAIN FRAME WRAPPER -->
+    <div class="max-w-4xl mx-auto my-0 sm:my-6 md:my-10 bg-cream-card shadow-2xl relative border-8 border-double border-gold-light/40 rounded-sm p-4 sm:p-8 md:p-12 overflow-hidden">
+        
+        <!-- Elegantly Drawn Floral SVG Corners -->
+        <svg class="floral-corner-tl text-gold-primary" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M0,0 L0,40 Q10,20 30,30 Q15,10 40,0 Z" opacity="0.3"/>
+            <path d="M5,5 C20,10 35,25 35,50 C25,35 10,20 5,5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="3" fill="currentColor"/>
+            <path d="M0,0 Q50,10 70,0 Q60,30 100,0 Q40,40 0,100" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M12,45 C25,40 40,55 30,70 C15,65 10,50 12,45 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <svg class="floral-corner-tr text-gold-primary" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M0,0 L0,40 Q10,20 30,30 Q15,10 40,0 Z" opacity="0.3"/>
+            <path d="M5,5 C20,10 35,25 35,50 C25,35 10,20 5,5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="3" fill="currentColor"/>
+            <path d="M0,0 Q50,10 70,0 Q60,30 100,0 Q40,40 0,100" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M12,45 C25,40 40,55 30,70 C15,65 10,50 12,45 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <svg class="floral-corner-bl text-gold-primary" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M0,0 L0,40 Q10,20 30,30 Q15,10 40,0 Z" opacity="0.3"/>
+            <path d="M5,5 C20,10 35,25 35,50 C25,35 10,20 5,5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="3" fill="currentColor"/>
+            <path d="M0,0 Q50,10 70,0 Q60,30 100,0 Q40,40 0,100" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M12,45 C25,40 40,55 30,70 C15,65 10,50 12,45 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <svg class="floral-corner-br text-gold-primary" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M0,0 L0,40 Q10,20 30,30 Q15,10 40,0 Z" opacity="0.3"/>
+            <path d="M5,5 C20,10 35,25 35,50 C25,35 10,20 5,5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="25" cy="25" r="3" fill="currentColor"/>
+            <path d="M0,0 Q50,10 70,0 Q60,30 100,0 Q40,40 0,100" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M12,45 C25,40 40,55 30,70 C15,65 10,50 12,45 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <!-- HERO: título, foto e información clave en la primera pantalla -->
+        <section class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-y-5 md:gap-x-10 md:items-center pt-2 pb-4">
+
+            <!-- Título -->
+            <header class="text-center md:col-span-2">
+                <h1 class="font-script text-5xl sm:text-6xl md:text-7xl gold-gradient-text px-2" style="line-height: 1.15; padding-top: 0.12em; padding-bottom: 0.18em;">
+                    ¡Nos vamos a casar!
+                </h1>
+                <p class="eyebrow text-gold-dark px-4">
+                    Y queremos celebrarlo con ustedes
+                </p>
+            </header>
+
+            <!-- Foto: más compacta en el celular para que todo quepa sin hacer scroll -->
+            <div class="flex justify-center md:justify-end">
+                <div class="group relative w-[min(100%,calc(44svh*0.8))] md:w-full md:max-w-sm p-2.5 bg-cream-bg/80 shadow-inner rounded-xl border border-gold-light/40">
+                    <div class="overflow-hidden rounded-lg border border-gold-light/30 aspect-[4/5] relative">
+                        <img src="foto.jpg"
+                             alt="Karen y Jorge"
+                             class="w-full h-full object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80';">
+                        <div class="absolute inset-x-0 bottom-0 pt-12 pb-2 text-center bg-gradient-to-t from-charcoal/70 to-transparent">
+                            <span class="font-script text-3xl sm:text-4xl text-white drop-shadow">Karen &amp; Jorge</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información clave + acciones -->
+            <div class="flex flex-col items-center md:items-start gap-5">
+                <span class="pill"><i class="fas fa-hourglass-half text-gold-primary"></i> <span id="heroCountdown">Faltan pocos días</span></span>
+
+                <ul class="flex flex-col gap-3 w-full max-w-xs md:max-w-none">
+                    <li class="info-row">
+                        <span class="info-icon"><i class="far fa-calendar"></i></span>
+                        <div>
+                            <p class="label">Cuándo</p>
+                            <p class="font-serif text-lg font-semibold text-gold-dark leading-tight">Sábado 31 de octubre, 2026</p>
+                        </div>
+                    </li>
+                    <li class="info-row">
+                        <span class="info-icon"><i class="far fa-clock"></i></span>
+                        <div>
+                            <p class="label">Hora</p>
+                            <p class="font-serif text-lg font-semibold text-gold-dark leading-tight">19:00 hrs</p>
+                        </div>
+                    </li>
+                    <li class="info-row">
+                        <span class="info-icon"><i class="fas fa-map-marker-alt"></i></span>
+                        <div>
+                            <p class="label">Dónde</p>
+                            <p class="font-serif text-lg font-semibold text-gold-dark leading-tight">Centro de Eventos Olimpo, Rauco</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full max-w-xs sm:max-w-none md:max-w-xs">
+                    <a href="#rsvp" class="btn btn-primary w-full sm:w-auto md:w-full">
+                        <i class="far fa-envelope-open"></i> Confirmar asistencia
+                    </a>
+                    <a href="#ubicacion" class="btn btn-outline w-full sm:w-auto md:w-full">
+                        <i class="fas fa-map-marker-alt"></i> Cómo llegar
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTRO MESSAGE -->
+        <section class="text-center my-6 md:my-8 max-w-2xl mx-auto px-4 relative z-10">
+            <p class="quote-text">
+                "Esperamos compartir este momento mágico contigo, celebrando el amor, la felicidad y el comienzo de una nueva aventura juntos."
+            </p>
+        </section>
+
+        <!-- MAIN EVENT INFO CARD -->
+        <section class="card">
+            <!-- DATE BANNER -->
+            <div class="flex items-center justify-center gap-3 sm:gap-6 my-2 text-gold-primary font-serif">
+                <span class="text-sm sm:text-xl tracking-widest uppercase font-semibold">SÁBADO</span>
+                <span class="text-2xl sm:text-3xl text-gold-light">|</span>
+                <span class="font-script text-5xl sm:text-6xl font-bold leading-none">31</span>
+                <span class="text-2xl sm:text-3xl text-gold-light">|</span>
+                <span class="text-sm sm:text-xl tracking-widest uppercase font-semibold">OCTUBRE</span>
+            </div>
+
+            <div class="mt-4">
+                <span class="pill"><i class="far fa-clock text-gold-primary"></i> Hora: 19:00 hrs</span>
+            </div>
+
+            <!-- COUNTDOWN TIMER -->
+            <div class="mt-8">
+                <h3 class="label mb-3">Faltan tan solo</h3>
+                <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xs sm:max-w-md mx-auto">
+                    <div class="card-inner p-2 sm:p-3">
+                        <span id="days" class="block font-serif text-xl sm:text-3xl font-bold text-gold-primary">00</span>
+                        <span class="label text-[10px] sm:text-xs tracking-wider">Días</span>
+                    </div>
+                    <div class="card-inner p-2 sm:p-3">
+                        <span id="hours" class="block font-serif text-xl sm:text-3xl font-bold text-gold-primary">00</span>
+                        <span class="label text-[10px] sm:text-xs tracking-wider">Horas</span>
+                    </div>
+                    <div class="card-inner p-2 sm:p-3">
+                        <span id="minutes" class="block font-serif text-xl sm:text-3xl font-bold text-gold-primary">00</span>
+                        <span class="label text-[10px] sm:text-xs tracking-wider">Min</span>
+                    </div>
+                    <div class="card-inner p-2 sm:p-3">
+                        <span id="seconds" class="block font-serif text-xl sm:text-3xl font-bold text-gold-primary">00</span>
+                        <span class="label text-[10px] sm:text-xs tracking-wider">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADD TO CALENDAR BUTTON -->
+            <div class="mt-8">
+                <button onclick="addToCalendar()" class="btn btn-outline">
+                    <i class="far fa-calendar-plus"></i> Agendar en mi calendario
+                </button>
+            </div>
+        </section>
+
+        <!-- LOCATION SECTION -->
+        <section id="ubicacion" class="my-10 relative z-10 scroll-mt-6">
+            <div class="text-center mb-6">
+                <div class="icon-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3 class="section-title">Ubicación del Evento</h3>
+                <p class="eyebrow mb-1">Centro de Eventos Olimpo</p>
+                <p class="body-text">Ruta J-60 Kilómetro 5, Rauco</p>
+            </div>
+
+            <!-- MAP CARD & BUTTONS -->
+            <div class="bg-cream-bg/80 rounded-xl overflow-hidden border border-gold-light/40 shadow-inner max-w-2xl mx-auto p-2">
+                <div class="w-full h-64 rounded-lg overflow-hidden border border-gold-light/20 relative">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d417391.00028942776!2d-71.79897544510555!3d-35.184862586327334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9664596ddfb68101%3A0xc6065829d022e807!2sCentro%20de%20Eventos%20Olimpo!5e0!3m2!1ses!2scl!4v1792300707037!5m2!1ses!2scl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="p-4 flex flex-wrap gap-3 justify-center">
+                    <a href="https://www.google.com/maps/place/Centro+de+Eventos+Olimpo/@-35.1848626,-71.7989754,10z/data=!4m10!1m2!2m1!1scentro+de+eventos+el+olimpo+rauco!3m6!1s0x9664596ddfb68101:0xc6065829d022e807!8m2!3d-34.9326507!4d-71.2776313!15sCiFjZW50cm8gZGUgZXZlbnRvcyBlbCBvbGltcG8gcmF1Y29aIyIhY2VudHJvIGRlIGV2ZW50b3MgZWwgb2xpbXBvIHJhdWNvkgENd2VkZGluZ192ZW51ZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyNVdZV0pIYUcxTmJHUlpWRlZ3Yms5WVNqWmhNRXBLVDFoV1VFNHhSUkFC4AEA-gEECDMQRQ!16s%2Fg%2F11g_zy3trf?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" 
+                       class="btn btn-primary">
+                        <i class="fas fa-directions"></i> Abrir en Google Maps
+                    </a>
+                    <a href="https://waze.com/ul?q=Centro%20de%20Eventos%20Olimpo%20Rauco" target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline">
+                        <i class="fab fa-waze"></i> Abrir en Waze
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO COLUMN DETAILS: DRESS CODE & GIFTS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10 relative z-10">
+            <!-- DRESS CODE -->
+            <div class="card my-0 flex flex-col">
+                <div class="icon-badge">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 class="section-title">Código de Vestimenta</h3>
+                <div class="mb-4">
+                    <span class="pill">Formal</span>
+                </div>
+                <p class="body-text">
+                    Queremos que luzcan increíbles para las fotos.
+                </p>
+                <div class="card-inner mt-4 body-text">
+                    <i class="fas fa-info-circle text-gold-primary mr-1"></i>
+                    <strong class="text-gold-dark">Nota importante:</strong><br>
+                    Blanco y beige reservados exclusivamente para la novia.
+                </div>
+            </div>
+
+            <!-- GIFTS / HONEYMOON -->
+            <div class="card my-0 flex flex-col">
+                <div class="icon-badge">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3 class="section-title">Muestra de Cariño</h3>
+                <p class="body-text italic mb-4">
+                    "La casa ya está armada, así que no se compliquen. Ahora, si quieren colaborar con la luna de miel, les dejamos esto:"
+                </p>
+                <div class="card-inner text-left body-text space-y-1">
+                    <p><strong class="text-gold-dark">Tipo:</strong> Cuenta RUT</p>
+                    <p><strong class="text-gold-dark">RUT:</strong> <span class="font-mono font-bold text-charcoal">16.589.567-3</span></p>
+                    <p><strong class="text-gold-dark">Nombre:</strong> Karen Correa</p>
+                    <button onclick="copyToClipboard('165895673')" class="btn btn-outline w-full !mt-4">
+                        <i class="far fa-copy"></i> Copiar RUT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHOTO ALBUM SECTION -->
+        <section class="card">
+            <div class="icon-badge">
+                <i class="fas fa-camera"></i>
+            </div>
+            <h3 class="section-title">Álbum de Recuerdos</h3>
+            <p class="body-text mb-6 max-w-md mx-auto">
+                ¿Estás en el matrimonio? Sube tus fotos y selfies de la celebración directamente a nuestro álbum digital.
+            </p>
+            <img src="qr.jpg" alt="Código QR para subir fotos al álbum" class="mx-auto mb-6 w-48 h-48 object-contain rounded-lg">
+            <a href="https://subetufoto.matrijorgekaren.cl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i class="fas fa-cloud-upload-alt"></i> Subir mis fotos aquí
+            </a>
+        </section>
+
+        <!-- RSVP / CONFIRMATION SECTION -->
+        <section id="rsvp" class="card scroll-mt-6">
+            <div class="max-w-xl mx-auto">
+                <div class="icon-badge">
+                    <i class="far fa-envelope-open"></i>
+                </div>
+                <h3 class="section-title">Confirmación de Asistencia</h3>
+                <p class="eyebrow mb-6">
+                    Por favor, confírmanos tu asistencia hasta el 10/10
+                </p>
+
+                <!-- Interactive Form -->
+                <form id="rsvpForm" onsubmit="submitRSVP(event)" class="space-y-4 text-left">
+                    <div>
+                        <label for="guestName" class="label mb-1">Nombre completo *</label>
+                        <input type="text" id="guestName" required placeholder="Ej. Juan Pérez" class="field">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="attendance" class="label mb-1">¿Asistirás? *</label>
+                            <select id="attendance" required class="field">
+                                <option value="Sí, con gusto asistiré">¡Sí, ahí estaré!</option>
+                                <option value="Lamentablemente no puedo">Lamentablemente no podré</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="companions" class="label mb-1">Acompañantes</label>
+                            <input type="number" id="companions" min="0" max="5" value="0" class="field">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="dietary" class="label mb-1">Restricciones alimentarias / Notas</label>
+                        <textarea id="dietary" rows="2" placeholder="Vegetariano, alergias o algún mensaje..." class="field"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">
+                        <i class="fab fa-whatsapp text-base"></i> Confirmar vía WhatsApp
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-gold-light/20 flex flex-wrap items-center justify-center gap-2 body-text text-xs sm:text-sm">
+                    <span>O contáctanos directamente al fono:</span>
+                    <a href="tel:+56966782437" class="text-gold-primary font-semibold hover:underline">+56 9 6678 2437</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-8 pb-4 relative z-10">
+            <p class="font-script text-4xl text-gold-primary">Karen & Jorge</p>
+            <p class="label mt-1">31 . 10 . 2026 — Rauco, Chile</p>
+            <p class="font-sans text-[10px] text-charcoal/50 mt-6">Hecho con ♥ para celebrar nuestro gran día</p>
+        </footer>
+
+    </div>
+
+    <!-- Notification Toast Modal -->
+    <div id="toast" class="fixed top-5 right-5 bg-gold-dark text-white px-5 py-3 rounded-lg shadow-2xl z-50 transform translate-y-[-150%] transition-transform duration-300 flex items-center gap-3 border border-gold-light/40">
+        <i class="fas fa-check-circle text-gold-light"></i>
+        <span id="toastMessage" class="text-sm font-medium">Copiado al portapapeles</span>
+    </div>
+
+    <!-- JavaScript Section -->
+    <script>
+        // Set Wedding Date (October 31st)
+        const weddingDate = new Date('2026-10-31T19:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const heroCountdown = document.getElementById('heroCountdown');
+
+            if (distance < 0) {
+                if (heroCountdown) heroCountdown.innerText = "¡Es hoy!";
+                document.getElementById('countdown').innerHTML = "<div class='col-span-4 text-gold-primary font-serif font-bold text-xl'>¡Llegó el gran día!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (heroCountdown) {
+                heroCountdown.innerText = days > 1 ? `Faltan ${days} días`
+                    : days === 1 ? 'Falta 1 día'
+                    : 'Falta menos de un día';
+            }
+
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Audio Player Toggle logic
+        const audio = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.className = "fas fa-music text-lg group-hover:scale-110 transition-transform";
+            } else {
+                audio.play().then(() => {
+                    musicIcon.className = "fas fa-pause text-lg group-hover:scale-110 transition-transform";
+                }).catch(err => {
+                    console.log("Audio autoplay prevented by browser.");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Copy Account Details function
+        function copyToClipboard(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            showToast("RUT copiado al portapapeles: " + text);
+        }
+
+        // Custom Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('translate-y-[-150%]');
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-150%]');
+            }, 3000);
+        }
+
+        // WhatsApp RSVP Submission Handler
+        function submitRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const attendance = document.getElementById('attendance').value;
+            const companions = document.getElementById('companions').value;
+            const dietary = document.getElementById('dietary').value;
+
+            const phone = "56966782437";
+            
+            let message = `¡Hola Karen y Jorge! 💍\n\n`;
+            message += `*Confirmación de Asistencia - Boda*\n`;
+            message += `• *Nombre:* ${name}\n`;
+            message += `• *Asistencia:* ${attendance}\n`;
+            message += `• *Acompañantes:* ${companions}\n`;
+            if (dietary.trim() !== '') {
+                message += `• *Notas/Restricciones:* ${dietary}\n`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+        }
+
+        // Calendar File (.ics) Generator & Downloader
+        function addToCalendar() {
+            const title = "Matrimonio Karen y Jorge";
+            const location = "Centro de Eventos Olimpo, Ruta J-60 Kilómetro 5, Rauco";
+            const details = "¡Nos vamos a casar! Código de vestimenta: Formal (Blanco y beige solo para la novia).";
+            const startDate = "20261031T190000";
+            const endDate = "20261101T040000";
+
+            const icsData = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boda Karen y Jorge//ES
+BEGIN:VEVENT
+SUMMARY:${title}
+DESCRIPTION:${details}
+LOCATION:${location}
+DTSTART:${startDate}
+DTEND:${endDate}
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR`;
+
+            const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.setAttribute('download', 'Boda_Karen_y_Jorge.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("Evento descargado para agendar en tu calendario");
+        }
+    </script>
+</body>
+</html>

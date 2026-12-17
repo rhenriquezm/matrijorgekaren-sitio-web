@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karen & Jorge - Tu Foto en Vivo</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2">
+    <link rel="shortcut icon" href="favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    <!-- Mismas fuentes e íconos que index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Paleta idéntica a index.html */
+        :root {
+            --gold-primary: #8C6B3E;
+            --gold-light: #C5A059;
+            --gold-dark: #5D4424;
+            --cream-bg: #FAF8F5;
+            --cream-card: #FFFDF9;
+            --charcoal: #2C2A29;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { height: 100%; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--charcoal);
+            overflow: hidden;
+            padding: 12px;
+        }
+        body.idle { cursor: none; }
+
+        /* Marco principal: igual al del index, ocupa toda la pantalla */
+        .frame {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--cream-card);
+            border: 8px double rgba(197, 160, 89, 0.4);
+            border-radius: 2px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: clamp(10px, 2vh, 24px) clamp(12px, 3vw, 40px);
+            position: relative;
+        }
+
+        /* Encabezado (mismo estilo que el del index) */
+        .header { text-align: center; flex: none; }
+        .eyebrow {
+            font-size: clamp(0.65rem, 1.6vh, 0.85rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-primary);
+        }
+        .title {
+            display: inline-block;
+            padding: 0 0.25em;          /* evita que se corten los trazos de la letra */
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.2rem, min(8vh, 13vw), 5rem);
+            line-height: 1.5;
+            background: linear-gradient(135deg, #8C6B3E 0%, #C5A059 50%, #73532B 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .divider {
+            width: 6rem;
+            height: 2px;
+            background: var(--gold-light);
+            opacity: 0.6;
+            border-radius: 9999px;
+            margin: 0 auto;
+        }
+
+        /* Escenario: la foto vive entre el encabezado y el pie */
+        .stage { position: relative; flex: 1; min-height: 0; margin: clamp(8px, 1.5vh, 16px) 0; }
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1.4s ease;
+        }
+        .slide.active { opacity: 1; }
+
+        /* Tarjeta de la foto (misma que las tarjetas del index) */
+        .slide-card {
+            position: relative;
+            display: flex;
+            max-width: 100%;
+            padding: 8px;
+            background: rgba(250, 248, 245, 0.8);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -8px rgba(93, 68, 36, 0.35);
+            transform: scale(0.98);
+            transition: transform 7s ease-out;
+        }
+        .slide.active .slide-card { transform: scale(1); }
+        .slide-img {
+            display: block;
+            min-width: 0;
+            max-width: 100%;
+            /* --stage-h lo calcula el script según el espacio disponible */
+            max-height: calc(var(--stage-h, 60vh) - 18px);
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        /* Pie */
+        .footer { flex: none; display: flex; justify-content: center; }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            background: rgba(140, 107, 62, 0.1);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: var(--gold-dark);
+            font-size: clamp(0.65rem, 1.6vh, 0.85rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 50% { opacity: 0.3; } }
+
+        .new-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            z-index: 2;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: var(--gold-primary);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+            display: none;
+        }
+        .slide.is-new .new-badge { display: block; }
+
+        /* Estado vacío */
+        #emptyState {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        #emptyState .icon-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            background: rgba(140, 107, 62, 0.1);
+            color: var(--gold-primary);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        #emptyState p { font-size: 0.95rem; line-height: 1.625; color: rgba(44, 42, 41, 0.7); max-width: 28rem; }
+
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin: -18px 0 0 -18px;
+            width: 36px;
+            height: 36px;
+            border: 3px solid rgba(197, 160, 89, 0.25);
+            border-top: 3px solid var(--gold-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Botón de pantalla completa (mismo botón dorado del sitio; se oculta solo) */
+        .fs-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 6;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 9999px;
+            background: var(--gold-primary);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+            transition: opacity 0.4s, background-color 0.3s;
+        }
+        .fs-btn:hover { background: var(--gold-dark); }
+        .fs-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+        body.idle .fs-btn { opacity: 0; pointer-events: none; }
+
+        @media (max-width: 640px) {
+            body { padding: 0; }
+            .frame { border-width: 6px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .slide { transition: none; }
+            .slide-card { transition: none; transform: none; }
+            .live-dot, .loader { animation: none; }
+        }
+    </style>
+</head>
+<body class="idle">
+
+    <div class="frame">
+        <header class="header">
+            <p class="eyebrow">Nuestra boda</p>
+            <h1 class="title">Karen &amp; Jorge</h1>
+            <div class="divider"></div>
+        </header>
+
+        <main class="stage" id="stage">
+            <div class="slide" id="slideA">
+                <div class="slide-card"><span class="new-badge"><i class="fas fa-star"></i> Nueva foto</span><img class="slide-img" alt="Foto de la celebración"></div>
+            </div>
+            <div class="slide" id="slideB">
+                <div class="slide-card"><span class="new-badge"><i class="fas fa-star"></i> Nueva foto</span><img class="slide-img" alt="Foto de la celebración"></div>
+            </div>
+
+            <div id="loader" class="loader" role="status" aria-label="Cargando fotos"></div>
+
+            <div id="emptyState">
+                <div class="icon-badge"><i class="fas fa-camera"></i></div>
+                <p>Esperando la primera foto… Sube la tuya y aparecerá aquí en segundos.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span class="pill" id="statusPill"><span class="live-dot"></span><span id="statusText">Conectando…</span></span>
+        </footer>
+    </div>
+
+    <button class="fs-btn" id="fsBtn" aria-label="Pantalla completa" hidden><i class="fas fa-expand"></i></button>
+
+    <script>
+        const SEGUNDOS_POR_FOTO = 7;     // tiempo que se muestra cada foto
+        const SEGUNDOS_ACTUALIZAR = 10;  // cada cuánto se buscan fotos nuevas
+        const MAX_ANCHO = 1920;          // tamaño pedido a Google (más liviano que el original)
+
+        // Alto disponible para la foto (entre encabezado y pie), para que nunca se corte
+        function ajustarEscenario() {
+            const h = document.getElementById('stage').clientHeight;
+            document.documentElement.style.setProperty('--stage-h', h + 'px');
+        }
+        window.addEventListener('resize', ajustarEscenario);
+        document.addEventListener('fullscreenchange', function() { setTimeout(ajustarEscenario, 100); });
+        document.fonts && document.fonts.ready.then(ajustarEscenario);
+
+        const slides = [document.getElementById('slideA'), document.getElementById('slideB')];
+        const loader = document.getElementById('loader');
+        const emptyState = document.getElementById('emptyState');
+        const statusText = document.getElementById('statusText');
+
+        let fotos = [];          // URLs en orden (más nuevas primero)
+        let conocidas = new Set();
+        let prioridad = [];      // fotos nuevas: se muestran antes que el resto
+        let indice = -1;
+        let capaActiva = -1;
+        let timer = null;
+        let primeraCarga = true;
+
+        function urlOptima(url) { return url + '=w' + MAX_ANCHO; }
+
+        function actualizarEstado() {
+            statusText.innerText = 'En vivo · ' + fotos.length + (fotos.length === 1 ? ' foto' : ' fotos');
+        }
+
+        // Carga la imagen antes de mostrarla, para que nunca se vea vacía
+        function precargar(url, cb) {
+            const img = new Image();
+            img.onload = () => cb(img.src);
+            img.onerror = () => {
+                // si el tamaño reducido falla, probar con la URL original
+                const original = new Image();
+                original.onload = () => cb(original.src);
+                original.onerror = () => cb(null);
+                original.src = url;
+            };
+            img.src = urlOptima(url);
+        }
+
+        function mostrar(url, esNueva) {
+            precargar(url, function(src) {
+                if (!src) { siguiente(); return; }   // foto dañada: saltar a la siguiente
+
+                const proxima = (capaActiva + 1) % 2;
+                const el = slides[proxima];
+                el.querySelector('.slide-img').src = src;
+                el.classList.toggle('is-new', !!esNueva);
+
+                if (capaActiva >= 0) slides[capaActiva].classList.remove('active');
+                el.classList.add('active');
+                capaActiva = proxima;
+                programar();
+            });
+        }
+
+        function siguiente() {
+            if (!fotos.length) return;
+            clearTimeout(timer);
+
+            if (prioridad.length) {
+                mostrar(prioridad.shift(), true);
+                return;
+            }
+            indice = (indice + 1) % fotos.length;
+            mostrar(fotos[indice], false);
+        }
+
+        function programar() {
+            clearTimeout(timer);
+            timer = setTimeout(siguiente, SEGUNDOS_POR_FOTO * 1000);
+        }
+
+        function recibirFotos(lista) {
+            const urls = lista.map(f => f.url);
+            const habiaFotos = fotos.length > 0;
+
+            if (!primeraCarga) {
+                urls.forEach(u => { if (!conocidas.has(u)) prioridad.push(u); });
+            }
+            prioridad = prioridad.filter(u => urls.includes(u));
+            urls.forEach(u => conocidas.add(u));
+
+            fotos = urls;
+            primeraCarga = false;
+            actualizarEstado();
+
+            emptyState.style.display = fotos.length ? 'none' : 'flex';
+
+            // Primera foto disponible: arrancar la presentación
+            if (!habiaFotos && fotos.length) {
+                indice = -1;
+                siguiente();
+            }
+        }
+
+        function cargarFotos() {
+            google.script.run
+                .withSuccessHandler(function(res) {
+                    loader.style.display = 'none';
+                    if (!res || !res.exito) {
+                        console.error("Error desde el servidor:", res ? res.error : "Respuesta nula");
+                        if (!fotos.length) statusText.innerText = 'Reintentando…';
+                        return;
+                    }
+                    recibirFotos(res.fotos || []);
+                })
+                .withFailureHandler(function(err) {
+                    loader.style.display = 'none';
+                    console.error("Fallo de ejecución:", err);
+                    if (!fotos.length) statusText.innerText = 'Reintentando…';
+                })
+                .obtenerFotosGaleria();
+        }
+
+        ajustarEscenario();
+        cargarFotos();
+        setInterval(cargarFotos, SEGUNDOS_ACTUALIZAR * 1000);
+
+        /* ---------- Pantalla completa y cursor oculto ---------- */
+        const fsBtn = document.getElementById('fsBtn');
+        if (document.fullscreenEnabled) {
+            fsBtn.hidden = false;
+            fsBtn.addEventListener('click', function() {
+                if (document.fullscreenElement) document.exitFullscreen();
+                else document.documentElement.requestFullscreen().catch(function() {});
+            });
+            document.addEventListener('fullscreenchange', function() {
+                fsBtn.querySelector('i').className = document.fullscreenElement ? 'fas fa-compress' : 'fas fa-expand';
+            });
+        }
+
+        let idleTimer = null;
+        function despertar() {
+            document.body.classList.remove('idle');
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function() { document.body.classList.add('idle'); }, 3000);
+        }
+        ['mousemove', 'touchstart', 'keydown'].forEach(function(ev) {
+            document.addEventListener(ev, despertar, { passive: true });
+        });
+
+        // Evitar que la pantalla se apague mientras se proyecta
+        let wakeLock = null;
+        async function mantenerPantallaEncendida() {
+            try {
+                if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+            } catch (e) { /* no disponible en este navegador */ }
+        }
+        mantenerPantallaEncendida();
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') mantenerPantallaEncendida();
+        });
+    </script>
+</body>
+</html>
