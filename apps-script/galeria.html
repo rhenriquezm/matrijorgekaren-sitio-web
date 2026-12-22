@@ -278,7 +278,9 @@
         const pill = document.getElementById('photoPill');
         const photoCount = document.getElementById('photoCount');
 
-        let fotos = [];          // lista actual de URLs
+        const LOTE = 24;         // fotos que se agregan por cada tramo de scroll
+        let fotos = [];          // lista completa de URLs (también para el visor)
+        let mostradas = 0;       // cuántas de `fotos` ya están en el DOM
         let current = -1;        // índice abierto en el visor
 
         function showMessage(text) {
@@ -292,39 +294,70 @@
             photoCount.innerText = fotos.length + (fotos.length === 1 ? ' foto' : ' fotos');
         }
 
+        function crearItem(url) {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'gallery-item';
+            item.dataset.url = url;
+            item.setAttribute('aria-label', 'Ver foto en grande');
+            item.addEventListener('click', () => abrirVisor(url));
+
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = 'Foto de la celebración';
+            img.decoding = 'async';
+            item.appendChild(img);
+            return item;
+        }
+
+        // Agrega al DOM el siguiente lote de fotos (scroll infinito)
+        function mostrarMas() {
+            if (mostradas >= fotos.length) return;
+            const fin = Math.min(mostradas + LOTE, fotos.length);
+            const frag = document.createDocumentFragment();
+            for (let i = mostradas; i < fin; i++) frag.appendChild(crearItem(fotos[i]));
+            grid.appendChild(frag);
+            mostradas = fin;
+            // Si el sentinel sigue visible (pantalla grande), el observer volverá a avisar
+            observer.unobserve(sentinel);
+            observer.observe(sentinel);
+        }
+
+        // Sentinel al final de la galería: al acercarse, carga más fotos
+        const sentinel = document.createElement('div');
+        sentinel.style.height = '1px';
+        grid.after(sentinel);
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) mostrarMas();
+        }, { rootMargin: '600px 0px' });
+        observer.observe(sentinel);
+
         // Solo agrega las fotos nuevas: no parpadea ni pierde el scroll cada 15 s
         function actualizarGaleria(lista) {
             const urls = lista.map(f => f.url);
+            const nuevasSet = new Set(urls);
             const conocidas = new Set(fotos);
-            const quitadas = fotos.filter(u => !urls.includes(u));
 
+            // Quitar las que ya no existen (del DOM y de la lista)
+            const quitadas = fotos.filter(u => !nuevasSet.has(u));
             if (quitadas.length) {
+                const q = new Set(quitadas);
                 Array.from(grid.children).forEach(el => {
-                    if (quitadas.includes(el.dataset.url)) el.remove();
+                    if (q.has(el.dataset.url)) el.remove();
                 });
+                const antes = fotos.slice(0, mostradas).filter(u => !q.has(u)).length;
+                fotos = fotos.filter(u => !q.has(u));
+                mostradas = antes;
             }
 
-            urls.forEach(url => {
-                if (conocidas.has(url)) return;
-                const item = document.createElement('button');
-                item.type = 'button';
-                item.className = 'gallery-item';
-                item.dataset.url = url;
-                item.setAttribute('aria-label', 'Ver foto en grande');
-                item.addEventListener('click', () => abrirVisor(url));
+            // Las nuevas van al final de la lista; se muestran al hacer scroll
+            urls.forEach(url => { if (!conocidas.has(url)) fotos.push(url); });
 
-                const img = document.createElement('img');
-                img.src = url;
-                img.alt = 'Foto de la celebración';
-                img.loading = 'lazy';
-                item.appendChild(img);
-                grid.appendChild(item);
-            });
-
-            fotos = Array.from(grid.children).map(el => el.dataset.url);
             renderCount();
             emptyState.style.display = fotos.length ? 'none' : 'block';
             if (!fotos.length) showMessage("Aún no hay fotos subidas. ¡Sé el primero en compartir un recuerdo!");
+
+            mostrarMas();
         }
 
         function cargarFotos() {
