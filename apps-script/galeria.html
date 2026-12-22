@@ -208,6 +208,7 @@
             cursor: pointer;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
             text-decoration: none;
+            z-index: 2; /* siempre por encima de la foto */
             transition: background-color 0.3s;
         }
         .lb-btn:hover { background: var(--gold-dark); }
@@ -228,6 +229,15 @@
             font-size: 0.75rem;
             font-weight: 600;
             letter-spacing: 0.1em;
+        }
+
+        /* Móvil: las flechas van abajo, a los lados del contador, para no tapar la foto */
+        @media (max-width: 640px) {
+            .lightbox-img { max-height: 74vh; }
+            .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; }
+            .lb-prev { left: 16px; }
+            .lb-next { right: 16px; }
+            .lb-counter { bottom: 20px; }
         }
 
         @media (max-width: 380px) {

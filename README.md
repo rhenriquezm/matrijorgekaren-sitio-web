@@ -8,6 +8,7 @@ Sitio estático de la boda, más un conjunto de páginas para que los invitados 
 .
 ├── public_html/                          # Lo que se publica en el hosting (cPanel)
 │   ├── index.html                        # Sitio principal (matrijorgekaren.cl)
+│   ├── config.js                         # URL de la Web App de Apps Script (único lugar a editar)
 │   ├── galeria.matrijorgekaren.cl/       # Galería de fotos      -> Apps Script ?v=galeria
 │   ├── galeriaenvivo.matrijorgekaren.cl/ # Foto/galería en vivo  -> Apps Script ?v=envivo
 │   └── subetufoto.matrijorgekaren.cl/    # Subida de fotos       -> Apps Script (Index)
@@ -26,6 +27,10 @@ Cada subdominio tiene su propio `index.html` y sus favicons. Cada uno incrusta l
 | `subetufoto` | (ninguno) | `Index.html` |
 | `galeria` | `?v=galeria` | `galeria.html` |
 | `galeriaenvivo` | `?v=envivo` | `galeriaenvivo.html` |
+
+### Cambiar la URL del Apps Script
+
+Las tres páginas leen la URL de `public_html/config.js` (se carga desde `https://matrijorgekaren.cl/config.js`). Si publicas una nueva implementación, edita solo `APPS_SCRIPT_URL` en ese archivo.
 
 ## Tecnologías
 

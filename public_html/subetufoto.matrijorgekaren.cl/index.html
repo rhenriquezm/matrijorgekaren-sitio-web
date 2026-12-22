@@ -29,6 +29,8 @@
     </style>
 </head>
 <body>
-    <iframe src="https://script.google.com/macros/s/AKfycbw3yBLgBN_0Q6LyEmxExqJcx3A6JmtSrABnSzLY6QPq3QLLP6jS9xIhs0wc9nhCpntEUQ/exec" allow="camera; microphone" title="Sube tu foto"></iframe>
+    <iframe id="app" allow="camera; microphone" title="Sube tu foto"></iframe>
+    <script src="https://matrijorgekaren.cl/config.js"></script>
+    <script>document.getElementById("app").src = window.APPS_SCRIPT_URL + "";</script>
 </body>
 </html>
