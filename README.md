@@ -57,6 +57,8 @@ El contenido de `apps-script/` se copia a mano al proyecto de Google Apps Script
 2. Crea una nueva versión del despliegue de la Web App.
 3. Si la URL `/exec` cambia, actualízala en los `index.html` de `public_html/`.
 
+**Comentarios del home:** `Comentarios.gs` guarda los mensajes en la hoja de Google "Comentarios de la boda" (se crea sola). Define en *Propiedades del script* la clave `CODIGO_COMENTARIOS` con el código para los invitados, ejecuta `autorizarPermisos` una vez y publica una nueva versión de la implementación existente (así la URL no cambia).
+
 **Secreto de reCAPTCHA:** la clave secreta no está en el código. Defínela en *Configuración del proyecto > Propiedades del script* con el nombre `RECAPTCHA_SECRET`. El umbral de aceptación se ajusta con `UMBRAL_CAPTCHA` en `Codigo.gs`.
 
 ## Despliegue

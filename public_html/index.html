@@ -159,6 +159,9 @@
             .btn-primary {
                 @apply bg-gold-primary text-white shadow-md hover:bg-gold-dark;
             }
+            .field {
+                @apply w-full px-4 py-2.5 rounded-lg border border-gold-light/40 bg-white font-sans text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold-primary/50;
+            }
             .btn-outline {
                 @apply bg-white text-gold-primary border border-gold-light shadow-sm hover:bg-gold-primary hover:text-white;
             }
@@ -289,6 +292,39 @@
             </p>
         </section>
 
+        <!-- COMENTARIOS: oculta hasta que el Apps Script responda -->
+        <section id="comentarios" class="card hidden">
+            <div class="max-w-xl mx-auto">
+                <div class="icon-badge">
+                    <i class="far fa-comment-dots"></i>
+                </div>
+                <h2 class="section-title">Déjanos un mensaje</h2>
+                <p class="body-text mb-6">Usa el código que compartimos contigo.</p>
+
+                <form id="formComentario" class="space-y-4 text-left">
+                    <div>
+                        <label for="nombre" class="label mb-1">Nombre</label>
+                        <input type="text" id="nombre" required maxlength="60" class="field">
+                    </div>
+                    <div>
+                        <label for="texto" class="label mb-1">Mensaje</label>
+                        <textarea id="texto" required maxlength="500" rows="3" class="field"></textarea>
+                    </div>
+                    <div>
+                        <label for="codigo" class="label mb-1">Código</label>
+                        <input type="text" id="codigo" required autocomplete="off" autocapitalize="off" class="field">
+                    </div>
+                    <button type="submit" id="btnComentar" class="btn btn-primary w-full">
+                        <i class="far fa-paper-plane"></i> Publicar
+                    </button>
+                    <p id="estadoComentario" class="body-text text-center" role="status"></p>
+                </form>
+
+                <ul id="listaComentarios" class="space-y-3 mt-4 text-left"></ul>
+                <button type="button" id="btnVerMas" class="btn btn-outline mt-4 hidden">Ver más</button>
+            </div>
+        </section>
+
         <!-- FOOTER -->
         <footer class="text-center pt-8 pb-4 relative z-10">
             <p class="font-script text-4xl text-gold-primary">Karen & Jorge</p>
@@ -299,7 +335,80 @@
     </div>
 
     <!-- JavaScript Section -->
+    <script src="config.js"></script>
     <script>
+        // Comentarios (se muestran de 5 en 5)
+        const lista = document.getElementById('listaComentarios');
+        const btnVerMas = document.getElementById('btnVerMas');
+        const estado = document.getElementById('estadoComentario');
+        let siguiente = null;
+
+        function crearElemento(etiqueta, clases, texto) {
+            const el = document.createElement(etiqueta);
+            el.className = clases;
+            el.textContent = texto; // textContent: lo escrito nunca se interpreta como HTML
+            return el;
+        }
+
+        async function cargarComentarios(reiniciar) {
+            btnVerMas.disabled = true;
+            try {
+                const antes = !reiniciar && siguiente ? '&antes=' + siguiente : '';
+                const res = await (await fetch(window.APPS_SCRIPT_URL + '?v=comentarios' + antes)).json();
+                if (!res.exito) throw new Error(res.mensaje);
+
+                if (reiniciar) lista.replaceChildren();
+                res.comentarios.forEach(c => {
+                    const item = crearElemento('li', 'card-inner', '');
+                    item.append(
+                        crearElemento('p', 'font-serif font-semibold text-gold-dark break-words', c.nombre),
+                        crearElemento('p', 'body-text whitespace-pre-line break-words', c.texto),
+                        crearElemento('p', 'label mt-2 text-[10px]', new Date(c.fecha).toLocaleDateString('es-CL'))
+                    );
+                    lista.appendChild(item);
+                });
+                siguiente = res.siguiente;
+                document.getElementById('comentarios').classList.remove('hidden');
+                btnVerMas.classList.toggle('hidden', !siguiente);
+            } catch (error) {
+                console.error(error);
+                estado.textContent = 'No pudimos cargar los mensajes. Inténtalo de nuevo.';
+            }
+            btnVerMas.disabled = false;
+        }
+
+        document.getElementById('formComentario').addEventListener('submit', async event => {
+            event.preventDefault();
+            const boton = document.getElementById('btnComentar');
+            boton.disabled = true;
+            estado.textContent = 'Publicando...';
+            try {
+                // Sin cabeceras propias: así el navegador no hace preflight, que Apps Script no admite
+                const res = await (await fetch(window.APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        nombre: document.getElementById('nombre').value,
+                        texto: document.getElementById('texto').value,
+                        codigo: document.getElementById('codigo').value
+                    })
+                })).json();
+                if (res.exito) {
+                    document.getElementById('texto').value = '';
+                    estado.textContent = '¡Gracias por tu mensaje!';
+                    await cargarComentarios(true);
+                } else {
+                    estado.textContent = res.mensaje;
+                }
+            } catch (error) {
+                console.error(error);
+                estado.textContent = 'Error de conexión. Inténtalo de nuevo.';
+            }
+            boton.disabled = false;
+        });
+
+        btnVerMas.addEventListener('click', () => cargarComentarios(false));
+        cargarComentarios(true);
+
         // Audio Player Toggle logic
         const audio = document.getElementById('bgMusic');
         const musicIcon = document.getElementById('musicIcon');

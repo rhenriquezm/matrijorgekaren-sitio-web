@@ -1,4 +1,8 @@
 function doGet(e) {
+  if (e && e.parameter && e.parameter.v === 'comentarios') {
+    return responderJson_(listarComentarios_(Number(e.parameter.antes) || 0));
+  }
+
   if (e && e.parameter && e.parameter.v === 'galeria') {
     return HtmlService.createHtmlOutputFromFile('galeria')
         .setTitle('Boda de Karen & Jorge - Galería en Vivo')
@@ -49,6 +53,7 @@ function verificarCaptcha_(token) {
 function autorizarPermisos() {
   UrlFetchApp.fetch('https://www.google.com/recaptcha/api/siteverify', { muteHttpExceptions: true });
   DriveApp.getRootFolder();
+  obtenerHoja_(); // permiso de Hojas de cálculo (comentarios)
 }
 
 var MAX_FOTOS_POR_ENVIO = 3;
